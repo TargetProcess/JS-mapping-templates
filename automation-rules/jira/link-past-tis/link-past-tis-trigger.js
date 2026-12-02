@@ -4,7 +4,7 @@ const utils = require("utils");
 const commands = [];
 const profiles = await sync.getProfiles();
 const PROFILE_NAME = "Jira profile name";
-const teamIterationIds = [702507]; /*Input specific Team Iteration IDs if needed*/
+const teamIterationIds = []; /*Input specific Team Iteration IDs if needed*/
 const currentProfile = profiles.find(
   (p) => (p.name || "").toUpperCase() === PROFILE_NAME.toUpperCase()
 );

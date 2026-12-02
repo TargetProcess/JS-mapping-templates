@@ -41,7 +41,7 @@ try {
 
   const email = uniqueName
     .toLowerCase()
-    .replace("@blackbaud.me", "@blackbaud.com");
+    .replace("@old-domain.example", "@new-domain.example");
   const [firstName, lastName = ""] = displayName.split(" ");
   return {
     kind: "Value",
@@ -87,6 +87,6 @@ const {
   user: { email },
 } = atpUser;
 return getFieldModification(
-  email.toLowerCase().replace("@blackbaud.com", "@blackbaud.me"),
+  email.toLowerCase().replace("@new-domain.example", "@old-domain.example"),
 );
 ```

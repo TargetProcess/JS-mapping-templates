@@ -9,7 +9,6 @@ const fieldId = args.targetField.id
 const issueId = args.targetEntity.sourceId
 let accountId = null
 
-console.log(args.value)
 
 if (roleAssignment) {
   //Query existing assignments

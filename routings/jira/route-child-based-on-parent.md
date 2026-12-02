@@ -5,30 +5,18 @@ const { sourceTool, targetTool, entities } = args;
 const jiraApi = workSharing.getProxy(sourceTool);
 const tpApi = workSharing.getProxy(targetTool);
 const PROJECT_KEY_FIELD = "Jira Project Keys";
-const regEx = new RegExp("^CIO\\s*-.*");
+const regEx = new RegExp("^PROJ\\s*-.*");
 
 /* 
 ['Jira Project Name', 'Tp Project Name'] or ['Jira Project Name', 123] where 123 - is a TP project id.
 
-DEFAULT mapping means that if a custom mapping is not defined for CIO jira Project, data will be routed to e.g "TEST JIRA INTEGRATION" TP project. 
+DEFAULT mapping means that if a custom mapping is not defined for a Jira project, data will be routed to e.g "TEST JIRA INTEGRATION" TP project. 
  */
 
 const CUSTOM_MAPPING_BY_JIRA_KEY = [
-  // ["EXAMPLE", "TEST JIRA INTEGRATION"],
-  ["IP", "Delivery Services"],
-  ["IEST", "Delivery Services"],
-  ["CDO", "Delivery Services"], //CIO-IVMAA-IAM-Directory Services US Ops.
-  ["AAD", "Delivery Services"],
-  ["DCSAB", "Delivery Services"], //CIO-IVMAA-IAM-Digital Certificate squad.
-  ["IRTDEVNEW", "Delivery Services"], //CIO-IVMAA-IAM-IRT
-  ["CIOIS", "Delivery Services"],
-  ["CIORACF", "Delivery Services"],
-  ["CIOAHTOOLS", "Delivery Services"],
-  ["MFA2FA", "Delivery Services"],
-  ["NGSQD", "Delivery Services"], //CIO-IVMAA-IAM-NextGen UX & Automation Team.
-  //ECLM
-  ["ECLMSIRION", "Business Services"],
-  ["ECLMSIRION", "Platform Services"],
+  ["PROJ1", "TP Project A"],
+  ["PROJ2", "TP Project A"],
+  ["PROJ3", "TP Project B"],
 ];
 
 async function getIssues(issues, n = 5) {
@@ -191,7 +179,7 @@ function ScopeHandler() {
           }
         }
         throw HandlerError(
-          `The project name "${name}" doesn't contain CIO prefix.`,
+          `The project name "${name}" doesn't contain PROJ prefix.`,
           "warn"
         );
       })

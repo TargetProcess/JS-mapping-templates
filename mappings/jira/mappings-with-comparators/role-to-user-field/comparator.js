@@ -10,7 +10,7 @@ if (tpAssignments.length === 0 && jiraUser === null) {
   return true
 }
 
-// We assume that jira Assignee field contains first assignment in TP
+// We assume that the Jira user field contains the first assignment of the role in TP
 const firstTpAssignmentUserId = getUserUniqueId(tpAssignments[0]?.user)
 const jiraUserId = getUserUniqueId(jiraUser)
 
