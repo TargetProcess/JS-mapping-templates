@@ -190,10 +190,14 @@ const getParentProjects = async parents => {
   return projectByParent
 }
 
-const parents = await getParents(args.entities)
+// A profile that also maps GitHub iterations sends them to this script. Only issues have a parent and an
+// owner/repo/number/id sourceId.
+const iterationEntityType = 'github_custom_entity_type_iteration'
+const entities = args.entities.filter(e => (e.entityType || '').toLowerCase() !== iterationEntityType)
+const parents = await getParents(entities)
 const projectByParent = await getParentProjects(parents)
 
-return args.entities.map(issue => {
+return entities.map(issue => {
   const parent = parents.get(issue.sourceId)
   const projectId = parent ? projectByParent.get(parent.sourceId) : undefined
   if (!projectId) {
