@@ -56,4 +56,4 @@ return args.entities
   })
 ```
 
-No routing from Targetprocess to GitHub.
+For the opposite direction, see [Tp team to github project](./tp-team-to-github-project.md).
