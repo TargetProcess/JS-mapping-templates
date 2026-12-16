@@ -45,7 +45,10 @@ const apiV2 = context.getService('targetprocess/api/v2')
 // Name of the Targetprocess field that holds the GitHub repository entity.
 const fieldName = 'Repo'
 
-if (!args.entities.length) {
+// A profile that also maps Team Iterations sends them to this script. They have no "Repo" field, and a query
+// that fails stops the routing of every entity in the call.
+const entities = args.entities.filter(e => (e.entityType || '').toLowerCase() !== 'teamiteration')
+if (!entities.length) {
   return []
 }
 
@@ -71,7 +74,7 @@ for (const scope of repoScopes) {
 // The Repo field does not exist on the Assignable base type, so it is read per entity type.
 // Only integer ids go into the filter.
 const idsByType = new Map()
-for (const e of args.entities) {
+for (const e of entities) {
   const id = Number(e.sourceId)
   if (!Number.isInteger(id)) {
     continue
@@ -93,7 +96,7 @@ const rows = (
 ).flat()
 
 const returnedIds = new Set(rows.map(r => String(r.entity.sourceId)))
-for (const e of args.entities) {
+for (const e of entities) {
   if (!returnedIds.has(String(e.sourceId))) {
     console.warn(`Skipping ${e.entityType} ${e.sourceId}: not returned by the Targetprocess query`)
   }

@@ -42,7 +42,9 @@ const apiV2 = context.getService('targetprocess/api/v2')
 // Name of the Targetprocess custom field that holds the GitHub repository.
 const customFieldName = 'Repository'
 
-if (!args.entities.length) {
+// A profile that also maps Team Iterations sends them to this script. This script does not route them.
+const entities = args.entities.filter(e => (e.entityType || '').toLowerCase() !== 'teamiteration')
+if (!entities.length) {
   return []
 }
 
@@ -67,7 +69,7 @@ for (const scope of repoScopes) {
 
 // Targetprocess ids are unique across entity types, so one query on the Assignable base type
 // returns the Repository value of every routed entity.
-const ids = [...new Set(args.entities.map(e => Number(e.sourceId)).filter(Number.isInteger))]
+const ids = [...new Set(entities.map(e => Number(e.sourceId)).filter(Number.isInteger))]
 if (!ids.length) {
   return []
 }
@@ -78,7 +80,7 @@ const rows = await apiV2.queryAsync('Assignable', {
 })
 
 const returnedIds = new Set(rows.map(r => String(r.entity.sourceId)))
-for (const e of args.entities) {
+for (const e of entities) {
   if (!returnedIds.has(String(e.sourceId))) {
     console.warn(`Skipping ${e.entityType} ${e.sourceId}: not returned by the Targetprocess query`)
   }
