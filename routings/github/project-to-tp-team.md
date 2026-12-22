@@ -4,8 +4,9 @@
  *********************************************************************/
 -->
 
-You can use this dynamic routing to resolve a Targetprocess Team for each GitHub Iteration. The
-GitHub ProjectV2 title must exactly match the Targetprocess Team name, including letter case.
+You can use this dynamic routing to resolve a Targetprocess Team for each GitHub Iteration. The GitHub ProjectV2 title
+must exactly match the Targetprocess Team name, including letter case. If more than one Team has that name, the
+iterations of the project are skipped and a warning is written to the execution log.
 
 Routing from GitHub to Targetprocess:
 
@@ -21,9 +22,14 @@ const githubProjectsById = new Map(
   (args.sourceScopes || []).filter(scope => scope.kind === 'project').map(scope => [scope.sourceId, scope])
 )
 
-const targetTeamsByName = new Map(
-  (args.targetScopes || []).filter(scope => scope.kind === 'team').map(scope => [scope.displayName, scope])
-)
+const targetTeamsByName = new Map()
+const duplicateTeamNames = new Set()
+for (const scope of (args.targetScopes || []).filter(scope => scope.kind === 'team')) {
+  if (targetTeamsByName.has(scope.displayName)) {
+    duplicateTeamNames.add(scope.displayName)
+  }
+  targetTeamsByName.set(scope.displayName, scope)
+}
 
 return args.entities
   .filter(entity => (entity.entityType || '').toLowerCase() === iterationEntityType)
@@ -37,6 +43,17 @@ return args.entities
     const githubProject = githubProjectsById.get(projectId)
     if (!githubProject) {
       console.warn('Skipping Iteration ' + entity.sourceId + ': GitHub Project ' + projectId + ' was not found')
+      return { entity, targetScope: null }
+    }
+
+    if (duplicateTeamNames.has(githubProject.displayName)) {
+      console.warn(
+        'Skipping Iteration ' +
+          entity.sourceId +
+          ': more than one Targetprocess Team is named "' +
+          githubProject.displayName +
+          '"'
+      )
       return { entity, targetScope: null }
     }
 
@@ -56,4 +73,4 @@ return args.entities
   })
 ```
 
-No routing from Targetprocess to GitHub.
+For the opposite direction, see [Tp team to github project](./tp-team-to-github-project.md).

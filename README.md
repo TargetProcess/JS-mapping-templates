@@ -147,6 +147,7 @@ Mappings with comparators (a mapping for each direction and the comparator, by f
 
 - [Github to tp by parent issue](./routings/github/github-to-tp-by-parent-issue.md) - GitHub to Targetprocess: a sub-issue goes to the project of its shared parent, others to a default project. Batched requests.
 - [Project to tp team](./routings/github/project-to-tp-team.md) - GitHub Iteration to the Targetprocess Team named like the GitHub Project.
+- [Tp team to github project](./routings/github/tp-team-to-github-project.md) - Targetprocess Team Iteration to the GitHub Project titled like its Team.
 - [Tp to github by repo relation](./routings/github/tp-to-github-by-repo-relation.md) - Targetprocess to GitHub by the "Repo" relation (ExD entity). Repositories come from `args.targetScopes`; one query per entity type.
 - [Tp to github by repository field](./routings/github/tp-to-github-by-repository-field.md) - Targetprocess to GitHub by the "Repository" custom field. Repositories come from `args.targetScopes`; one query for all entities.
 
